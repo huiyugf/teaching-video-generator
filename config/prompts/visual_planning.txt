@@ -1,0 +1,20 @@
+根据以下讲课稿片段，规划需要展示的白板图示。
+
+讲课稿："{script_segment}"
+
+请为这段内容设计白板图示，输出JSON：
+{{
+  "visuals": [
+    {{
+      "type": "title|list|flowchart|concept_map|table|handdrawn",
+      "content": "具体的内容描述",
+      "timing": {{
+        "start": 0,
+        "duration": 5
+      }},
+      "animation": "appear|fade|draw"
+    }}
+  ]
+}}
+
+只返回JSON，不要有其他内容。

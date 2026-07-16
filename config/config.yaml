@@ -1,0 +1,38 @@
+llm:
+  provider: "openai"
+  model: "${LLM_MODEL:gpt-4o}"
+  api_key: "${LLM_API_KEY}"
+  base_url: "${LLM_BASE_URL}"
+  temperature: 0.7
+  max_tokens: 4096
+
+tts:
+  engine: "f5-tts"
+  api_url: "http://localhost:8000"
+  speed: 1.0
+  emotion: "friendly"
+
+image_generation:
+  provider: "agnes"
+  api_url: "https://api.agnes.ai/v1/images/generate"
+  api_key: "${AGNES_API_KEY}"
+  model: "agnes-diffusion-v1"
+  style: "whiteboard_diagram"
+  size: "1920x1080"
+  quality: "hd"
+  rate_limit:
+    requests_per_minute: 10
+    retry_delay: 5
+  fallback:
+    enabled: true
+    method: "code_drawing"
+
+video:
+  resolution: [1920, 1080]
+  fps: 30
+  codec: "h264"
+
+app:
+  debug: false
+  log_level: "INFO"
+  max_file_size_mb: 100
